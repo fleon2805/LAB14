@@ -1,0 +1,54 @@
+@LAB14_HostAddress = https://localhost:7094
+
+### 1. Generar token Administrador
+POST {{LAB14_HostAddress}}/security/createToken
+Content-Type: application/json
+
+{
+  "userName": "leon",
+  "password": "123456"
+}
+
+###
+
+### 2. Generar token Vendedor
+POST {{LAB14_HostAddress}}/security/createToken
+Content-Type: application/json
+
+{
+  "userName": "personas3",
+  "password": "123456"
+}
+
+###
+
+### 3. GET /api/personas - SIN token (401 Unauthorized)
+GET {{LAB14_HostAddress}}/api/personas
+Content-Type: application/json
+
+###
+
+### 4. GET /api/personas - CON token Vendedor (200 OK)
+GET {{LAB14_HostAddress}}/api/personas
+Content-Type: application/json
+Authorization: Bearer TOKEN_VENDEDOR_AQUI
+
+###
+
+### 5. GET /api/personas/reporte/estadisticas - CON token Vendedor (403 Forbidden)
+GET {{LAB14_HostAddress}}/api/personas/reporte/estadisticas
+Content-Type: application/json
+Authorization: Bearer TOKEN_VENDEDOR_AQUI
+
+###
+
+### 6. GET /api/personas/reporte/estadisticas - CON token Administrador (200 OK)
+GET {{LAB14_HostAddress}}/api/personas/reporte/estadisticas
+Content-Type: application/json
+Authorization: Bearer TOKEN_ADMIN_AQUI
+
+###
+
+````````
+
+# Response

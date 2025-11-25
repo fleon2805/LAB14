@@ -1,0 +1,61 @@
+### Ejemplo de pruebas con REST Client
+
+### 1. Crear Token - Usuario Administrador
+POST https://localhost:7xxx/security/createToken
+Content-Type: application/json
+
+{
+  "userName": "leon",
+  "password": "123456"
+}
+
+### 2. Crear Token - Usuario Vendedor
+POST https://localhost:7xxx/security/createToken
+Content-Type: application/json
+
+{
+  "userName": "personas3",
+  "password": "123456"
+}
+
+### 3. Obtener todas las Personas (requiere token)
+GET https://localhost:7xxx/api/personas
+Authorization: Bearer {token_aqui}
+
+### 4. Obtener una Persona por ID
+GET https://localhost:7xxx/api/personas/1
+Authorization: Bearer {token_aqui}
+
+### 5. Crear una nueva Persona (solo Admin)
+POST https://localhost:7xxx/api/personas
+Authorization: Bearer {token_admin_aqui}
+Content-Type: application/json
+
+{
+  "nombre": "Pedro",
+  "apellido": "Sánchez",
+  "email": "pedro@example.com",
+  "edad": 32
+}
+
+### 6. Actualizar una Persona (solo Admin)
+PUT https://localhost:7xxx/api/personas/1
+Authorization: Bearer {token_admin_aqui}
+Content-Type: application/json
+
+{
+  "personaId": 1,
+  "nombre": "Juan Actualizado",
+  "apellido": "García",
+  "email": "juan.actualizado@example.com",
+  "edad": 31,
+  "fechaCreacion": "2024-01-01T00:00:00"
+}
+
+### 7. Eliminar una Persona (solo Admin)
+DELETE https://localhost:7xxx/api/personas/1
+Authorization: Bearer {token_admin_aqui}
+
+### 8. Obtener todos los Usuarios (solo Admin)
+GET https://localhost:7xxx/api/usuarios
+Authorization: Bearer {token_admin_aqui}

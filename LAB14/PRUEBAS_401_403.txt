@@ -1,0 +1,77 @@
+## PASOS PARA PROBAR 401 y 403
+
+### 1. Crear la base de datos
+- Abre SQL Server Management Studio
+- Conéctate a: LAB1502-020\SQLEXPRESS (Windows Auth)
+- Abre el archivo: LAB14/Database/CrearBaseDatos.sql
+- Ejecuta (F5)
+
+### 2. Ejecutar la aplicación
+```
+dotnet run
+```
+
+### 3. Generar tokens en Swagger o archivo LAB14.http
+
+**Token Administrador (leon):**
+```
+POST https://localhost:7094/security/createToken
+{
+  "userName": "leon",
+  "password": "123456"
+}
+```
+
+**Token Vendedor (personas3):**
+```
+POST https://localhost:7094/security/createToken
+{
+  "userName": "personas3",
+  "password": "123456"
+}
+```
+
+### 4. Probar códigos de error
+
+**401 UNAUTHORIZED (sin token):**
+```
+GET https://localhost:7094/api/personas
+```
+? Respuesta: 401 Unauthorized
+
+---
+
+**200 OK (con token Vendedor):**
+```
+GET https://localhost:7094/api/personas
+Authorization: Bearer {token_vendedor}
+```
+? Respuesta: 200 OK + lista de personas
+
+---
+
+**403 FORBIDDEN (Vendedor accediendo a endpoint solo Admin):**
+```
+GET https://localhost:7094/api/personas/reporte/estadisticas
+Authorization: Bearer {token_vendedor}
+```
+? Respuesta: 403 Forbidden
+
+---
+
+**200 OK (Administrador accediendo a endpoint Admin):**
+```
+GET https://localhost:7094/api/personas/reporte/estadisticas
+Authorization: Bearer {token_admin}
+```
+? Respuesta: 200 OK + estadísticas
+
+---
+
+## RESUMEN DE ENDPOINTS
+
+| Endpoint | Método | Auth | Rol | Error si falla |
+|----------|--------|------|-----|-----------------|
+| /api/personas | GET | ? | Todos | 401 sin token |
+| /api/personas/reporte/estadisticas | GET | ? | Admin | 401 sin token, 403 si es Vendedor |
+
